@@ -1,0 +1,90 @@
+import Image from "next/image";
+import { AsciiPortrait } from "@/components/AsciiPortrait";
+import { Footer } from "@/components/Footer";
+import { HeroIntro } from "@/components/HeroIntro";
+import { ProjectTerminal } from "@/components/ProjectTerminal";
+import { Timeline } from "@/components/Timeline";
+import { ACHIEVEMENTS } from "@/lib/data";
+
+export default function Home() {
+  return (
+    <>
+      <div className="grid-paper grid-paper-accent">
+        <div className="grid-container">
+          {/* 1 · Hero */}
+          <section
+            id="hero"
+            aria-label="Introduction"
+            className="flex min-h-[784px] flex-col px-7 pt-28 pb-24 md:justify-start md:px-[196px] md:pt-[168px]"
+          >
+            <div className="flex flex-col items-start gap-8 md:flex-row md:items-center md:gap-14">
+              <AsciiPortrait />
+              <HeroIntro />
+            </div>
+          </section>
+
+          {/* 2 · Resume */}
+          <section id="resume" className="px-6 pt-20 pb-12 md:px-[120px] md:pt-[110px]">
+            <h2 className="mb-6 font-display text-[32px] leading-[1.25] font-bold text-[#1a1a1a] md:text-[44px]">
+              Experience &amp; Education
+            </h2>
+            <Timeline />
+          </section>
+
+          {/* 3 · Projects */}
+          <section id="projects" className="px-6 pt-12 pb-16 md:px-[120px] md:pt-[48px]">
+            <h2 className="mb-8 font-display text-[32px] leading-[1.25] font-bold text-[#1a1a1a] md:text-[44px]">
+              Selected work
+            </h2>
+            <ProjectTerminal />
+          </section>
+
+          {/* 4 · Research & achievements */}
+          <section id="achievements" className="px-6 pt-14 pb-12 md:px-[120px]">
+            <h2 className="mb-6 font-display text-[32px] leading-[1.25] font-bold text-[#1a1a1a] md:text-[44px]">
+              Research &amp; achievements
+            </h2>
+            <ul className="border-t border-[#c7c7c7]">
+              {ACHIEVEMENTS.map((a) => (
+                <li
+                  key={a.title}
+                  className="flex flex-col gap-3 border-b border-[#c7c7c7] py-[14px] md:flex-row md:items-center md:gap-8"
+                >
+                  <span className="font-mono text-[13px] text-[#747474] md:w-[140px] md:shrink-0">{a.date}</span>
+                  <span className="text-[18px] leading-[26px] font-bold text-[#1a1a1a] md:flex-1 md:text-[20px]">
+                    {a.title}
+                  </span>
+                  <a
+                    href={a.link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-mono text-[13px] whitespace-nowrap text-green hover:underline"
+                  >
+                    {a.link.label}
+                  </a>
+                  <a
+                    href={a.link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    tabIndex={-1}
+                    aria-hidden
+                    className="shrink-0"
+                  >
+                    <Image
+                      src={a.img.src}
+                      alt=""
+                      width={a.img.w}
+                      height={a.img.h}
+                      className={`rounded-[4px] shadow-[0_6px_16px_#0000002e] ${a.img.bordered ? "border border-[#999]" : ""}`}
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </div>
+      <Footer />
+    </>
+  );
+}

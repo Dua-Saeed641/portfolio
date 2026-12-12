@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #e7e7e7;
+  --ink: #141414;
+  --muted: #6b6b6b;
+  --green: #218c54;
+  --rule: #b8b8b8;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-green: var(--green);
+  --color-rule: var(--rule);
+  --font-display: var(--font-playfair), serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+  --font-ascii: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-variation-settings: "opsz" 14;
+  overflow-x: hidden;
+}
+
+/* Graph-paper background from the design: 28px grid, 1px lines. */
+.grid-paper {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, #9999994d 1px, transparent 1px),
+    linear-gradient(to bottom, #9999994d 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Home page adds a green major line every 5th cell (140px). */
+.grid-paper-accent {
+  background-image:
+    linear-gradient(to right, #218c5447 1px, transparent 1px),
+    linear-gradient(to bottom, #218c5447 1px, transparent 1px),
+    linear-gradient(to right, #9999994d 1px, transparent 1px),
+    linear-gradient(to bottom, #9999994d 1px, transparent 1px);
+  background-size: 140px 140px, 140px 140px, 28px 28px, 28px 28px;
+}
+
+/* Content column that starts on a grid line at any viewport width (grid cell = 28px). */
+.grid-container {
+  max-width: 1440px;
+  margin-left: max(0px, round(down, calc((100% - 1440px) / 2), 28px));
+}
+
+@keyframes caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.caret {
+  animation: caret-blink 1.1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .caret {
+    animation: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
