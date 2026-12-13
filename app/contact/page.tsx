@@ -4,7 +4,7 @@ import { CONTACT_ROWS, LINKS } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Contact — Dua Saeed",
-  description: "Open to Data Engineering and Data Analytics roles. Email is the fastest way to reach me.",
+  description: "Open to Data Engineering and Analytics roles.",
 };
 
 export default function ContactPage() {
@@ -14,7 +14,7 @@ export default function ContactPage() {
         prompt="$ ./contact.sh"
         title="Let's talk."
         size="72"
-        intro="Open to Data Engineering and Data Analytics roles. Email is the fastest way to reach me."
+        intro="Open to Data Engineering and Analytics roles."
       />
       <a
         href={LINKS.email}

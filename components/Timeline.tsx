@@ -14,6 +14,7 @@ export function Timeline() {
         return (
           <li
             key={item.title}
+            data-buddy
             className="border-b border-rule transition-colors first:border-t-0 hover:bg-[#ffffff59]"
           >
             <button

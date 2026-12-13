@@ -33,7 +33,7 @@ export const TIMELINE: TimelineItem[] = [
     title: "Web Front-End Developer",
     subtitle: "Freelance · India",
     open: {
-      lines: ["Responsive, clean websites for clients", "Designs turned into fast, accessible pages"],
+      lines: ["Responsive, fast client websites"],
     },
   },
   {
@@ -41,17 +41,15 @@ export const TIMELINE: TimelineItem[] = [
     title: "B.S. in Data Science and Applications",
     subtitle: "IIT Madras · India",
     open: {
-      lines: [
-        "Mathematics and Statistics for Data Science",
-        "Python, Data Structures and Algorithms",
-        "Database Management Systems and SQL",
-        "App Development (MAD I and II), Java",
-        "Business Data Management and Analytics",
-      ],
+      lines: ["Maths and Statistics", "Python, DSA, DBMS, SQL", "App Development (MAD I and II), Java", "Business Data Management"],
       links: [
         {
           label: "MAD I project: Trekking management app",
           href: "https://github.com/Dua-Saeed641/trekking-management-application",
+        },
+        {
+          label: "BDM project: Astita Media analysis",
+          href: "https://github.com/Dua-Saeed641/Business-Data-Management-for-Astita-Media",
         },
       ],
     },
@@ -61,74 +59,126 @@ export const TIMELINE: TimelineItem[] = [
     title: "B.Tech in Computer Science Engineering",
     subtitle: "Maharshi Dayanand University · India · CGPA 8.2 · batch of 2027",
     open: {
-      lines: [
-        "Databases, Data Structures, Design and Analysis of Algorithms",
-        "Operating Systems and Computer Networks",
-        "Python, Java and Object Oriented Programming",
-        "Artificial Intelligence and Web Technologies",
-        "Minor project: Phanesys Data Engine, a local-first data engine",
-      ],
+      lines: ["DSA, DBMS, Operating Systems, Networks", "Python, Java, AI, Web Technologies", "Minor project: Phanesys, a local-first AI assistant"],
     },
   },
   {
     date: "2020 – 2022",
     title: "Class X, XII",
     subtitle: "Cambridge School, Sriniwaspuri · New Delhi, India",
-    open: { lines: ["Physics, Chemistry, Mathematics, Computer Science", "Python and SQL"] },
+    open: { lines: ["Physics, Chemistry, Maths, Computer Science", "Python and SQL"] },
   },
 ];
 
 export type Project = {
   dir: string;
   title: string;
+  headline: string;
   desc: string;
+  stats: { value: string; label: string; note: string }[];
   stack: string[];
   repo?: string; // path after github.com/; leave out while the repo is not public
-  design?: string; // Excalidraw / system design export, e.g. "/projects/lunaratlas-design.png"
-  shot?: string; // picture of the work, e.g. "/projects/lunaratlas-shot.png"
+  live?: string;
+  report?: string;
+  logo?: string;
+  mark?: string; // lettering shown when there is no logo file
+  diagram: { label: string; src: string; w: number; h: number };
+  conclusions?: string[];
 };
 
 export const PROJECTS: Project[] = [
   {
     dir: "lunaratlas",
     title: "LunarAtlas",
-    desc: "Chandrayaan-3 LIBS data pipeline: ingest, clean, store, serve. Published in SoftwareX.",
+    headline: "Raw moon data, made queryable.",
+    desc: "An open pipeline that turns Chandrayaan-3 LIBS archives into PostgreSQL records and an interactive spectrum viewer.",
+    stats: [
+      { value: "613", label: "Spectra", note: "Processed from the raw ISRO archive" },
+      { value: "1.28M", label: "Data points", note: "Cleaned and held in the production database" },
+    ],
+    live: "https://lunaratlas.in",
     stack: ["python", "postgresql", "fastapi"],
     repo: "Dua-Saeed641/LunarAtlas",
+    logo: "/projects/lunaratlas-logo.png",
+    diagram: { label: "system design", src: "/projects/lunaratlas-design.svg", w: 760, h: 500 },
   },
   {
-    dir: "phanesys-data-engine",
-    title: "Phanesys Data Engine",
-    desc: "Local-first data engine: raw JSON to clean records, chunks, graph and embeddings, served by hybrid retrieval.",
-    stack: ["python", "sqlite", "lancedb", "fastapi"],
+    dir: "phanesys",
+    title: "Phanesys",
+    headline: "All your apps, one assistant.",
+    desc: "A local-first AI assistant that reads your connected apps and files, and answers from them on your own machine.",
+    stats: [
+      { value: "4", label: "Data stores", note: "MongoDB, PostgreSQL, Qdrant and Neo4j" },
+      { value: "100%", label: "Local", note: "Models run through Ollama; no data leaves the machine" },
+    ],
+    stack: ["python", "qdrant", "neo4j", "ollama"],
+    mark: "P",
+    diagram: { label: "system design", src: "/projects/phanesys-design.svg", w: 760, h: 530 },
   },
   {
-    dir: "client-retention",
+    dir: "retention",
     title: "Client Retention",
-    desc: "Retention and revenue analysis for Astita Media: what really keeps clients.",
+    headline: "Why clients stay, and why they leave.",
+    desc: "A study of retention, delivery and profit for a video editing agency, with recommendations.",
+    stats: [
+      { value: "338", label: "Projects", note: "Delivery records analysed" },
+      { value: "12", label: "Clients", note: "Compared across active and churned cohorts" },
+    ],
     stack: ["analytics", "cohort", "time-series"],
     repo: "Dua-Saeed641/Business-Data-Management-for-Astita-Media",
+    report: "https://github.com/Dua-Saeed641/Business-Data-Management-for-Astita-Media/blob/main/Final_Report.pdf",
+    mark: "BDM",
+    conclusions: [
+      "Turnaround time is the one factor that reliably predicts retention (r = 0.48).",
+      "Revision rounds and feedback scores do not hold up as drivers at this sample size.",
+      "Only half of the churn was within the agency's control.",
+      "Instagram Reels earn the most but use editor time worst; ADs use it best.",
+      "74.2% of revenue sits with two clients, one already lost.",
+    ],
+    diagram: { label: "analysis flow", src: "/projects/retention-design.svg", w: 720, h: 480 },
   },
   {
-    dir: "trek-manager",
+    dir: "trek",
     title: "Trek Manager",
-    desc: "Role-based trek booking app with admin, staff and trekker dashboards.",
+    headline: "Every trek, booking and guide in one place.",
+    desc: "A booking app where admins run treks, staff guide them and trekkers book their slots.",
+    stats: [
+      { value: "3", label: "Roles", note: "Admin, staff and trekker" },
+      { value: "4", label: "Tables", note: "Users, staff profiles, treks and bookings" },
+    ],
     stack: ["flask", "sqlalchemy", "chart.js"],
     repo: "Dua-Saeed641/trekking-management-application",
+    logo: "/projects/trek-logo.png",
+    diagram: { label: "ERD", src: "/projects/trek-erd.svg", w: 760, h: 600 },
   },
   {
     dir: "netbanking",
     title: "Netbanking",
-    desc: "Netbanking system for customers, officers and admins with role-based access.",
-    stack: ["flask", "sqlalchemy", "sqlite"],
+    headline: "Banking with clear roles.",
+    desc: "Accounts, transactions and savings schemes, each role seeing only what it should.",
+    stats: [
+      { value: "3", label: "Roles", note: "Admin, relationship officer and customer" },
+      { value: "7", label: "Tables", note: "From accounts to assigned schemes" },
+    ],
+    stack: ["flask", "sqlalchemy", "postgresql"],
     repo: "Dua-Saeed641/Netbanking-Web-Application",
+    live: "https://netbanking-web-application-3.onrender.com",
+    logo: "/projects/netbanking-logo.png",
+    diagram: { label: "ERD", src: "/projects/netbanking-erd.svg", w: 720, h: 480 },
   },
   {
     dir: "resolvyn",
     title: "Resolvyn",
-    desc: "Multi-agent AI support system where risky actions wait for human approval.",
+    headline: "Resolves issues, not just answers.",
+    desc: "AI support agents that find the order, fix the problem and ask a human before risky actions.",
+    stats: [
+      { value: "147", label: "Tests", note: "Run without a GPU or API keys" },
+      { value: "13 ms", label: "Judgment", note: "To read intent and urgency in each message" },
+    ],
     stack: ["python", "fastapi", "langgraph"],
     repo: "Dua-Saeed641/Resolvyn",
+    logo: "/projects/resolvyn-logo.png",
+    diagram: { label: "system design", src: "/projects/resolvyn-design.svg", w: 760, h: 530 },
   },
 ];
 
@@ -220,6 +270,6 @@ export const CONTACT_ROWS = [
 export const BLOG_POST = {
   date: "22 Nov 2026 · Medium",
   title: "What Breaks in a RAG Pipeline When Real Data Arrives",
-  desc: "What goes wrong in the ingestion layer of a local-first RAG system: missing records, duplicates, misattributed quoted replies, poor chunking, watermark and timezone bugs, and how to evaluate retrieval honestly.",
+  desc: "What goes wrong when a local-first RAG system meets real data.",
   href: "https://medium.com/@duasaeed641/it-isnt-hallucinating-it-s-retrieving-the-wrong-thing-cd392b4cdf0d",
 } as const;

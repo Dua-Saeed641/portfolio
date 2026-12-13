@@ -5,7 +5,7 @@ import { PROJECTS } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Projects — Dua Saeed",
-  description: "Pipelines, analytics and apps. Every one has its code on GitHub.",
+  description: "Pipelines, analytics and apps.",
 };
 
 export default function ProjectsPage() {
@@ -15,7 +15,7 @@ export default function ProjectsPage() {
         <PageHead
           prompt="$ ls -lh ~/projects"
           title="Projects"
-          intro="Pipelines, analytics and apps. Every one has its code on GitHub."
+          intro="Pipelines, analytics and apps."
         />
         <div className="grid w-full gap-6 md:grid-cols-2">
           {PROJECTS.map((p) => (

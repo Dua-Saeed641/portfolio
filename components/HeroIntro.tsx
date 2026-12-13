@@ -18,12 +18,11 @@ export function HeroIntro() {
       </h1>
       <p className="text-[18px] leading-[26px] text-[#4d4d4d] min-[1440px]:text-[20px] min-[1440px]:leading-[30px]">
         <strong className="font-bold text-ink">Data pipeline engineer.</strong> I turn messy data into{" "}
-        <strong className="font-bold text-green">clean, queryable systems</strong>: ETL, SQL, Python and AI-ready
-        pipelines, with a little help from AI.
+        <strong className="font-bold text-green">clean, queryable systems</strong>.
       </p>
       <p className="text-[18px] text-ink">
         <strong className="font-bold text-green">Open to </strong>
-        Data Engineering and Data Analytics roles.
+        Data Engineering and Analytics roles.
       </p>
       <div className="flex flex-col items-start gap-4">
         <div className="flex gap-3">

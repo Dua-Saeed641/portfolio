@@ -5,7 +5,7 @@ import { BLOG_POST, LINKS } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Blog — Dua Saeed",
-  description: "Notes on data pipelines, retrieval and what breaks when real data arrives. Published on Medium.",
+  description: "Notes on data pipelines and retrieval.",
 };
 
 export default function BlogPage() {
@@ -15,7 +15,7 @@ export default function BlogPage() {
         <PageHead
           prompt="$ ls ~/writing"
           title="Blog"
-          intro="Notes on data pipelines, retrieval and what breaks when real data arrives. Published on Medium."
+          intro="Notes on data pipelines and retrieval."
         />
         <div className="w-full border-t border-rule">
           <article className="flex flex-col items-start gap-3 border-b border-rule py-10">
