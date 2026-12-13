@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { EMAIL, LINKS } from "@/lib/data";
+import { LINKS } from "@/lib/data";
 
 const SOCIALS = [
   { href: LINKS.github, label: "GitHub", icon: "/icons/github.svg" },
@@ -9,28 +9,28 @@ const SOCIALS = [
 
 export function HeroIntro() {
   return (
-    <div className="flex w-full max-w-[656px] flex-col items-start gap-4">
+    <div className="flex w-full max-w-[820px] flex-col items-start gap-4">
       <h1 className="font-display text-[44px] leading-[60px] font-bold text-ink md:text-[56px] md:leading-[80px]">
         hi, <span className="text-green">Dua</span> here.
         <span className="caret text-green" aria-hidden>
           |
         </span>
       </h1>
-      <p className="text-[18px] leading-[26px] text-[#4d4d4d] md:text-[20px] md:leading-[30px]">
+      <p className="text-[18px] leading-[26px] text-[#4d4d4d] min-[1440px]:text-[20px] min-[1440px]:leading-[30px]">
         <strong className="font-bold text-ink">Data pipeline engineer.</strong> I turn messy data into{" "}
         <strong className="font-bold text-green">clean, queryable systems</strong>: ETL, SQL, Python and AI-ready
         pipelines, with a little help from AI.
       </p>
       <p className="text-[18px] text-ink">
         <strong className="font-bold text-green">Open to </strong>
-        <a href={`mailto:${EMAIL}`} className="font-medium text-green underline">
-          Data Engineering and Data Analytics roles.
-        </a>
+        Data Engineering and Data Analytics roles.
       </p>
       <div className="flex flex-col items-start gap-4">
         <div className="flex gap-3">
           <a
             href={LINKS.email}
+            target="_blank"
+            rel="noreferrer"
             className="flex items-center justify-center gap-2 rounded-full bg-green px-[22px] py-3 text-[15px] font-medium whitespace-nowrap text-white transition-opacity hover:opacity-90"
           >
             <Image src="/icons/mail.svg" alt="" width={17} height={17} />

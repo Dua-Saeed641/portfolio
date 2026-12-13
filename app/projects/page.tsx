@@ -26,14 +26,14 @@ export default function ProjectsPage() {
               <h2 className="font-display text-[24px] font-bold text-ink">{p.title}</h2>
               <p className="text-[15px] leading-[23px] text-ink">{p.desc}</p>
               <p className="font-mono text-[12px] text-muted">{p.stack.join(" · ")}</p>
-              <a
+              {p.repo && <a
                 href={`https://github.com/${p.repo}`}
                 target="_blank"
                 rel="noreferrer"
                 className="font-mono text-[12px] font-bold text-green hover:underline"
               >
                 GitHub
-              </a>
+              </a>}
             </article>
           ))}
         </div>

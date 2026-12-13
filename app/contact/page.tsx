@@ -18,6 +18,8 @@ export default function ContactPage() {
       />
       <a
         href={LINKS.email}
+        target="_blank"
+        rel="noreferrer"
         className="rounded-full bg-green px-[22px] py-3 text-[15px] font-medium text-white transition-opacity hover:opacity-90"
       >
         Connect with me
@@ -32,7 +34,7 @@ export default function ContactPage() {
             <dd>
               <a
                 href={row.href}
-                target={row.href.startsWith("mailto") ? undefined : "_blank"}
+                target="_blank"
                 rel="noreferrer"
                 className="text-[17px] font-medium break-all text-green hover:underline md:text-[20px]"
               >

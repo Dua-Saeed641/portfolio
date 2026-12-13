@@ -2,20 +2,20 @@ import Image from "next/image";
 import { AsciiPortrait } from "@/components/AsciiPortrait";
 import { Footer } from "@/components/Footer";
 import { HeroIntro } from "@/components/HeroIntro";
-import { ProjectTerminal } from "@/components/ProjectTerminal";
+import { ProjectSheet } from "@/components/ProjectSheet";
 import { Timeline } from "@/components/Timeline";
 import { ACHIEVEMENTS } from "@/lib/data";
 
 export default function Home() {
   return (
     <>
-      <div className="grid-paper grid-paper-accent">
+      <div className="grid-paper">
         <div className="grid-container">
           {/* 1 · Hero */}
           <section
             id="hero"
             aria-label="Introduction"
-            className="flex min-h-[784px] flex-col px-7 pt-28 pb-24 md:justify-start md:px-[196px] md:pt-[168px]"
+            className="flex min-h-[784px] flex-col px-7 pt-28 pb-24 md:justify-start md:pr-14 md:pl-[196px] md:pt-[168px]"
           >
             <div className="flex flex-col items-start gap-8 md:flex-row md:items-center md:gap-14">
               <AsciiPortrait />
@@ -24,11 +24,13 @@ export default function Home() {
           </section>
 
           {/* 2 · Resume */}
-          <section id="resume" className="px-6 pt-20 pb-12 md:px-[120px] md:pt-[110px]">
-            <h2 className="mb-6 font-display text-[32px] leading-[1.25] font-bold text-[#1a1a1a] md:text-[44px]">
-              Experience &amp; Education
-            </h2>
-            <Timeline />
+          <section id="resume" className="px-4 pt-20 pb-12 md:px-[84px] md:pt-[110px]">
+            <div className="rounded-3xl border border-white/80 bg-white/55 p-3 shadow-[0_8px_40px_#0000001a] backdrop-blur-md md:p-9">
+              <h2 className="mb-6 px-2 pt-2 font-display text-[32px] leading-[1.25] font-bold text-[#1a1a1a] md:px-0 md:pt-0 md:text-[44px]">
+                Experience &amp; Education
+              </h2>
+              <Timeline />
+            </div>
           </section>
 
           {/* 3 · Projects */}
@@ -36,7 +38,7 @@ export default function Home() {
             <h2 className="mb-8 font-display text-[32px] leading-[1.25] font-bold text-[#1a1a1a] md:text-[44px]">
               Selected work
             </h2>
-            <ProjectTerminal />
+            <ProjectSheet />
           </section>
 
           {/* 4 · Research & achievements */}

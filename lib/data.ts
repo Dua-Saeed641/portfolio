@@ -1,7 +1,8 @@
 export const EMAIL = "duasaeed641@gmail.com";
 
 export const LINKS = {
-  email: `mailto:${EMAIL}`,
+  // Opens a Gmail compose window instead of the computer's default mail app (Outlook).
+  email: `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}`,
   github: "https://github.com/Dua-Saeed641",
   linkedin: "https://www.linkedin.com/in/dua-saeed-9b9012280/",
   orcid: "https://orcid.org/0009-0003-4871-0546",
@@ -23,7 +24,7 @@ export type TimelineItem = {
   date: string;
   title: string;
   subtitle: string;
-  open: { heading: string; bullets: string[]; chips?: string[] };
+  open: { lines: string[]; links?: { label: string; href: string }[] };
 };
 
 export const TIMELINE: TimelineItem[] = [
@@ -32,25 +33,27 @@ export const TIMELINE: TimelineItem[] = [
     title: "Web Front-End Developer",
     subtitle: "Freelance · India",
     open: {
-      heading: "$ what i do",
-      bullets: [
-        "Build responsive, clean front-end websites for clients.",
-        "Turn designs into working pages and keep them fast and accessible.",
-      ],
-      chips: ["HTML", "CSS", "JavaScript", "Responsive design", "Figma to code"],
+      lines: ["Responsive, clean websites for clients", "Designs turned into fast, accessible pages"],
     },
   },
   {
     date: "2023 – Present",
     title: "B.S. in Data Science and Applications",
-    subtitle: "IIT Madras · India · Foundation level completed",
+    subtitle: "IIT Madras · India",
     open: {
-      heading: "$ foundational level, completed dec 2024",
-      bullets: [
-        "Foundational Level Certificate in Programming and Data Science, IIT Madras BS Degree (30 Dec 2024).",
-        "IITM BS workshops, Oct 2026: MongoDB with Node.js (Certificate of Excellence) and Introduction to LangChain: Chains, Retrieval and RAG.",
+      lines: [
+        "Mathematics and Statistics for Data Science",
+        "Python, Data Structures and Algorithms",
+        "Database Management Systems and SQL",
+        "App Development (MAD I and II), Java",
+        "Business Data Management and Analytics",
       ],
-      chips: ["Python", "Mathematics", "MongoDB", "Node.js", "Express.js", "REST APIs", "LangChain", "RAG"],
+      links: [
+        {
+          label: "MAD I project: Trekking management app",
+          href: "https://github.com/Dua-Saeed641/trekking-management-application",
+        },
+      ],
     },
   },
   {
@@ -58,22 +61,20 @@ export const TIMELINE: TimelineItem[] = [
     title: "B.Tech in Computer Science Engineering",
     subtitle: "Maharshi Dayanand University · India · CGPA 8.2 · batch of 2027",
     open: {
-      heading: "$ what i study",
-      bullets: [
-        "Core CS with a focus on data: databases, structures and algorithms, systems.",
-        "Research paper published in 2026 and hackathon podiums along the way.",
+      lines: [
+        "Databases, Data Structures, Design and Analysis of Algorithms",
+        "Operating Systems and Computer Networks",
+        "Python, Java and Object Oriented Programming",
+        "Artificial Intelligence and Web Technologies",
+        "Minor project: Phanesys Data Engine, a local-first data engine",
       ],
-      chips: ["DBMS", "DSA", "Python", "Operating Systems", "OOP", "Computer Networks", "Compiler Design", "AI", "Advanced Java", "Web Tech"],
     },
   },
   {
     date: "2020 – 2022",
     title: "Class X, XII",
     subtitle: "Cambridge School, Sriniwaspuri · New Delhi, India",
-    open: {
-      heading: "$ schooling",
-      bullets: ["Secondary and senior secondary education in New Delhi."],
-    },
+    open: { lines: ["Physics, Chemistry, Mathematics, Computer Science", "Python and SQL"] },
   },
 ];
 
@@ -81,10 +82,10 @@ export type Project = {
   dir: string;
   title: string;
   desc: string;
-  tree: string[]; // first line is the root folder
   stack: string[];
-  repo: string; // path after github.com/
-  thumb: { src: string; w: number; h: number; caption: string; href?: string };
+  repo?: string; // path after github.com/; leave out while the repo is not public
+  design?: string; // Excalidraw / system design export, e.g. "/projects/lunaratlas-design.png"
+  shot?: string; // picture of the work, e.g. "/projects/lunaratlas-shot.png"
 };
 
 export const PROJECTS: Project[] = [
@@ -92,55 +93,42 @@ export const PROJECTS: Project[] = [
     dir: "lunaratlas",
     title: "LunarAtlas",
     desc: "Chandrayaan-3 LIBS data pipeline: ingest, clean, store, serve. Published in SoftwareX.",
-    tree: ["lunaratlas/", "|-- ingest/   CSV + PDS4 XML", "|-- store/    PostgreSQL", "`-- api/      FastAPI"],
     stack: ["python", "postgresql", "fastapi"],
     repo: "Dua-Saeed641/LunarAtlas",
-    thumb: { src: "/img/paper-page.png", w: 230, h: 325, caption: "paper.pdf  ·  page 1", href: LINKS.paper },
   },
   {
     dir: "phanesys-data-engine",
     title: "Phanesys Data Engine",
     desc: "Local-first data engine: raw JSON to clean records, chunks, graph and embeddings, served by hybrid retrieval.",
-    tree: ["phanesys/", "|-- pipeline/   DAG runner", "|-- retrieval/  RRF + rerank", "`-- data/       SQLite + LanceDB"],
     stack: ["python", "sqlite", "lancedb", "fastapi"],
-    repo: "Dua-Saeed641/Phanesys-Data-Engine",
-    thumb: { src: "/img/thumb-phanesys.png", w: 330, h: 215, caption: "architecture.png" },
   },
   {
     dir: "client-retention",
     title: "Client Retention",
     desc: "Retention and revenue analysis for Astita Media: what really keeps clients.",
-    tree: ["client-retention/", "|-- correlation/", "|-- cohort/", "`-- time-series/"],
     stack: ["analytics", "cohort", "time-series"],
     repo: "Dua-Saeed641/Business-Data-Management-for-Astita-Media",
-    thumb: { src: "/img/thumb-retention.png", w: 330, h: 215, caption: "dashboard.png" },
   },
   {
     dir: "trek-manager",
     title: "Trek Manager",
     desc: "Role-based trek booking app with admin, staff and trekker dashboards.",
-    tree: ["trek-manager/", "|-- admin/", "|-- staff/", "`-- trekker/"],
     stack: ["flask", "sqlalchemy", "chart.js"],
     repo: "Dua-Saeed641/trekking-management-application",
-    thumb: { src: "/img/thumb-trek.png", w: 330, h: 215, caption: "dashboard.png" },
   },
   {
     dir: "netbanking",
     title: "Netbanking",
     desc: "Netbanking system for customers, officers and admins with role-based access.",
-    tree: ["netbanking/", "|-- customer/", "|-- officer/", "`-- admin/"],
     stack: ["flask", "sqlalchemy", "sqlite"],
     repo: "Dua-Saeed641/Netbanking-Web-Application",
-    thumb: { src: "/img/thumb-netbanking.png", w: 330, h: 215, caption: "dashboard.png" },
   },
   {
     dir: "resolvyn",
     title: "Resolvyn",
     desc: "Multi-agent AI support system where risky actions wait for human approval.",
-    tree: ["resolvyn/", "|-- agents/", "|-- engine/", "|-- backend/", "`-- frontend/"],
     stack: ["python", "fastapi", "langgraph"],
     repo: "Dua-Saeed641/Resolvyn",
-    thumb: { src: "/img/thumb-resolvyn.png", w: 330, h: 215, caption: "dashboard.png" },
   },
 ];
 
@@ -149,19 +137,19 @@ export const ACHIEVEMENTS = [
     date: "2026",
     title: "Published in SoftwareX: LunarAtlas, Chandrayaan-3 LIBS data pipeline",
     link: { label: "Read paper", href: LINKS.paper },
-    img: { src: "/img/paper-page.png", w: 130, h: 184, bordered: true },
+    img: { src: "/img/paper-page.png", w: 130, h: 173, bordered: true },
   },
   {
     date: "Apr 2026",
     title: "Matrix 3.0 Hackathon: 2nd position",
     link: { label: "GitHub", href: "https://github.com/Dua-Saeed641/NyayaAI" },
-    img: { src: "/img/matrix-30.png", w: 130, h: 80, bordered: false },
+    img: { src: "/img/matrix-30.jpg", w: 130, h: 80, bordered: false },
   },
   {
     date: "Sep 2026",
     title: "Ctrl+Alt+Hack: 3rd position",
     link: { label: "GitHub", href: "https://github.com/Dua-Saeed641/Resolvyn" },
-    img: { src: "/img/ctrl-alt-hack.png", w: 130, h: 101, bordered: false },
+    img: { src: "/img/ctrl-alt-hack.jpg", w: 130, h: 101, bordered: false },
   },
 ] as const;
 

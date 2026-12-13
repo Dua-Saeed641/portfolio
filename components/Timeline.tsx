@@ -12,12 +12,15 @@ export function Timeline() {
       {TIMELINE.map((item, i) => {
         const isOpen = open === i;
         return (
-          <li key={item.title} className="border-b border-rule first:border-t-0">
+          <li
+            key={item.title}
+            className="border-b border-rule transition-colors first:border-t-0 hover:bg-[#ffffff59]"
+          >
             <button
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpen(isOpen ? null : i)}
-              className="group flex w-full cursor-pointer items-stretch gap-3 rounded-xl px-2 py-4 text-left transition-colors hover:bg-[#ffffff59] md:gap-6 md:px-6"
+              className="group flex w-full cursor-pointer items-stretch gap-3 px-2 py-4 text-left md:gap-6 md:px-6"
             >
               <span className="w-[76px] shrink-0 font-mono text-[13px] leading-[18px] text-muted md:w-[150px]">
                 {item.date}
@@ -34,29 +37,34 @@ export function Timeline() {
                 <span className="text-[18px] leading-[24px] font-bold text-ink">{item.title}</span>
                 <span className="text-[14px] text-muted">{item.subtitle}</span>
                 {isOpen && (
-                  <span className="mt-3 flex flex-col gap-2">
-                    <span className="font-mono text-[12px] text-green">{item.open.heading}</span>
-                    {item.open.bullets.map((b) => (
-                      <span key={b} className="text-[15px] leading-[22px] text-ink">
-                        •&nbsp; {b}
+                  <span className="mt-3 flex flex-col gap-1 font-mono text-[13px] leading-[22px] text-ink">
+                    {item.open.lines.map((line, k) => (
+                      <span key={line} className="flex gap-3">
+                        <span aria-hidden className="shrink-0 text-green">
+                          {k === item.open.lines.length - 1 ? "`--" : "|--"}
+                        </span>
+                        {line}
                       </span>
                     ))}
-                    {item.open.chips && (
-                      <span className="mt-1 flex flex-wrap gap-2">
-                        {item.open.chips.map((c) => (
-                          <span
-                            key={c}
-                            className="rounded-full border border-[#8c8c8c] bg-[#ffffff59] px-3 py-1 font-mono text-[12px] text-ink"
-                          >
-                            {c}
-                          </span>
-                        ))}
-                      </span>
-                    )}
                   </span>
                 )}
               </span>
             </button>
+            {isOpen && item.open.links && (
+              <p className="flex flex-col items-start gap-1 pb-4 pl-[120px] md:pl-[242px]">
+                {item.open.links.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-mono text-[13px] text-green underline"
+                  >
+                    {l.label}
+                  </a>
+                ))}
+              </p>
+            )}
           </li>
         );
       })}

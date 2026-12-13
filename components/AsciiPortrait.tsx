@@ -12,34 +12,23 @@ const runs: Array<{ text: string; green: boolean }> = [];
   if (pos < ASCII.length) runs.push({ text: ASCII.slice(pos), green: false });
 }
 
-/**
- * The ASCII portrait inside its graph-paper frame.
- * The frame is a whole number of page-grid cells (12x14 on desktop, 10x12 on mobile) and its
- * own 56px grid is drawn unscaled, so its lines sit exactly on the page grid lines. Only the
- * text is scaled down on mobile.
- */
+/** The ASCII portrait on white squares that line up with the 28px page grid: 9x11 on mobile, 13x15 on desktop. */
 export function AsciiPortrait() {
   return (
     <div
       role="img"
       aria-label="ASCII-art portrait of Dua"
-      className="relative h-[336px] w-[280px] shrink-0 overflow-hidden border border-[#9999994d] bg-bg [--s:0.8333] md:h-[392px] md:w-[336px] md:[--s:1]"
+      className="relative h-[308px] w-[252px] shrink-0 overflow-hidden bg-white shadow-[0_0_0_1px_#99999966,0_8px_30px_#00000014] [--s:0.81] md:h-[420px] md:w-[364px] md:[--s:1.17]"
       style={{
         backgroundImage:
-          "linear-gradient(to right, transparent 55px, #9999994d 55px 56px), linear-gradient(to bottom, transparent 55px, #9999994d 55px 56px)",
-        backgroundSize: "56px 56px",
+          "linear-gradient(to right, #99999938 1px, transparent 1px), linear-gradient(to bottom, #99999938 1px, transparent 1px)",
+        backgroundSize: "28px 28px",
       }}
     >
       <pre
         aria-hidden
-        className="absolute m-0 origin-top-left font-ascii whitespace-pre text-ink"
-        style={{
-          left: "calc(14px * var(--s))",
-          top: "calc(28.5px * var(--s))",
-          fontSize: 2.983,
-          lineHeight: "3.5256px",
-          transform: "scale(var(--s))",
-        }}
+        className="scan-in absolute top-7 left-0 m-0 origin-top-left font-ascii whitespace-pre text-ink [-webkit-text-stroke:0.12px_currentColor] md:top-5"
+        style={{ fontSize: 2.983, lineHeight: "3.5256px", transform: "scale(var(--s))" }}
       >
         {runs.map((r, i) =>
           r.green ? (

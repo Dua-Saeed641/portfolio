@@ -40,6 +40,8 @@ export default function ResumePage() {
           </a>
           <a
             href={LINKS.email}
+            target="_blank"
+            rel="noreferrer"
             className="rounded-full border-[1.2px] border-ink bg-[#ffffff59] px-[22px] py-3 text-[15px] font-medium text-ink transition-colors hover:bg-ink hover:text-white"
           >
             Email me

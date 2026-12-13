@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #e7e7e7;
+  --bg: #f4f4f2;
   --ink: #141414;
   --muted: #6b6b6b;
   --green: #218c54;
@@ -32,23 +32,13 @@ body {
   overflow-x: hidden;
 }
 
-/* Graph-paper background from the design: 28px grid, 1px lines. */
+/* Faint graph paper: 28px grid, 1px lines. */
 .grid-paper {
   background-color: var(--bg);
   background-image:
-    linear-gradient(to right, #9999994d 1px, transparent 1px),
-    linear-gradient(to bottom, #9999994d 1px, transparent 1px);
+    linear-gradient(to right, #99999924 1px, transparent 1px),
+    linear-gradient(to bottom, #99999924 1px, transparent 1px);
   background-size: 28px 28px;
-}
-
-/* Home page adds a green major line every 5th cell (140px). */
-.grid-paper-accent {
-  background-image:
-    linear-gradient(to right, #218c5447 1px, transparent 1px),
-    linear-gradient(to bottom, #218c5447 1px, transparent 1px),
-    linear-gradient(to right, #9999994d 1px, transparent 1px),
-    linear-gradient(to bottom, #9999994d 1px, transparent 1px);
-  background-size: 140px 140px, 140px 140px, 28px 28px, 28px 28px;
 }
 
 /* Content column that starts on a grid line at any viewport width (grid cell = 28px). */
@@ -84,4 +74,69 @@ body {
 :focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 2px;
+}
+
+/* The portrait is "read in" from top to bottom, like rows loading into a sheet. */
+@keyframes scan-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.scan-in {
+  animation: scan-in 1.6s steps(40) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-in {
+    animation: none;
+  }
+}
+
+/* Project sheet: the little character hops to a cell, then bobs; the formula types itself. */
+@keyframes hop {
+  40% {
+    transform: translateY(-26px);
+  }
+  75% {
+    transform: translateY(2px);
+  }
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes type-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.hop {
+  animation: hop 0.5s ease-out;
+}
+
+.bob {
+  animation: bob 1.4s ease-in-out infinite;
+}
+
+.type-in {
+  animation: type-in 0.45s steps(24) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hop,
+  .bob,
+  .type-in {
+    animation: none;
+  }
 }
