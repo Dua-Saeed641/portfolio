@@ -79,7 +79,7 @@ export type Project = {
   stack: string[];
   repo?: string; // path after github.com/; leave out while the repo is not public
   live?: string;
-  shot?: { src: string; w: number; h: number };
+  shot?: { src: string; w: number; h: number; label?: string; fit?: "cover" | "contain"; href?: string };
   report?: string;
   logo?: string;
   mark?: string; // lettering shown when there is no logo file
@@ -115,7 +115,7 @@ export const PROJECTS: Project[] = [
     ],
     stack: ["python", "qdrant", "neo4j", "ollama"],
     mark: "P",
-    diagram: { label: "system design", src: "/projects/phanesys-design.svg", w: 760, h: 530 },
+    diagram: { label: "system design", src: "/projects/phanesys-design.svg", w: 900, h: 640 },
   },
   {
     dir: "retention",
@@ -164,6 +164,7 @@ export const PROJECTS: Project[] = [
       { value: "3", label: "Roles", note: "Admin, relationship officer and customer" },
       { value: "7", label: "Tables", note: "From accounts to assigned schemes" },
     ],
+    shot: { src: "/projects/netbanking-shot.jpg", w: 1024, h: 440, label: "the app", fit: "contain" },
     stack: ["flask", "sqlalchemy", "postgresql"],
     repo: "Dua-Saeed641/Netbanking-Web-Application",
     live: "https://netbanking-web-application-3.onrender.com",

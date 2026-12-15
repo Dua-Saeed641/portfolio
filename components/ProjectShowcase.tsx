@@ -16,7 +16,7 @@ export function ProjectShowcase() {
   );
 }
 
-type Face = { src: string; label: string; alt: string };
+type Face = { src: string; label: string; alt: string; fit?: "cover" | "contain"; href?: string };
 
 function ShowcaseCard({ project, index }: { project: Project; index: number }) {
   const [viewer, setViewer] = useState<Face | null>(null);
@@ -34,7 +34,15 @@ function ShowcaseCard({ project, index }: { project: Project; index: number }) {
   ];
 
   const system: Face = { src: diagram.src, label: diagram.label, alt: `${project.title}: ${diagram.label}` };
-  const live: Face | null = shot ? { src: shot.src, label: "live site", alt: `${project.title}: the live site` } : null;
+  const live: Face | null = shot
+    ? {
+        src: shot.src,
+        label: shot.label ?? "live site",
+        alt: `${project.title}: ${shot.label ?? "the live site"}`,
+        fit: shot.fit ?? "cover",
+        href: shot.href,
+      }
+    : null;
 
   return (
     <article className="relative border border-rule bg-white p-5 shadow-[0_14px_36px_#00000014] md:p-6">
@@ -120,7 +128,7 @@ function ShowcaseCard({ project, index }: { project: Project; index: number }) {
                     showConclusions === tab ? "border-green bg-[#e3f2e9] font-bold text-green" : "border-rule text-ink"
                   }`}
                 >
-                  {tab ? "conclusions" : diagram.label}
+                  {tab ? "conclusions" : "overview"}
                 </button>
               ))}
             </div>
@@ -138,24 +146,15 @@ function ShowcaseCard({ project, index }: { project: Project; index: number }) {
               ))}
             </ul>
           ) : live ? (
-            // the live site by default; hovering the picture turns it over to the system design
+            // the live picture by default; hovering turns it over to the system design
             <div
+              data-flip
               className="relative min-h-0 flex-1"
-              style={{ perspective: "1400px" }}
-              onPointerEnter={() => setFlipped(true)}
-              onPointerLeave={() => setFlipped(false)}
+              onMouseEnter={() => setFlipped(true)}
+              onMouseLeave={() => setFlipped(false)}
             >
-              <div
-                className="relative size-full"
-                style={{
-                  transformStyle: "preserve-3d",
-                  transition: "transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1)",
-                  transform: flipped ? "rotateY(180deg)" : "none",
-                }}
-              >
-                <FaceButton face={live} onOpen={() => setViewer(flipped ? system : live)} cover />
-                <FaceButton face={system} onOpen={() => setViewer(flipped ? system : live)} back />
-              </div>
+              <FaceButton face={live} onOpen={() => setViewer(live)} shown={!flipped} />
+              <FaceButton face={system} onOpen={() => setViewer(system)} shown={flipped} />
             </div>
           ) : (
             <FaceButton face={system} onOpen={() => setViewer(system)} plain />
@@ -168,43 +167,71 @@ function ShowcaseCard({ project, index }: { project: Project; index: number }) {
   );
 }
 
-/** One side of the picture: a button that opens the image full screen. */
+/** One side of the picture. It squeezes away (and the other side opens) when the card flips. */
 function FaceButton({
   face,
   onOpen,
-  cover,
-  back,
+  shown = true,
   plain,
 }: {
   face: Face;
   onOpen: () => void;
-  cover?: boolean;
-  back?: boolean;
+  shown?: boolean;
   plain?: boolean;
 }) {
-  return (
-    <button
-      type="button"
-      onClick={onOpen}
-      aria-label={`Open the ${face.label} full screen`}
-      tabIndex={back ? -1 : 0}
-      className={`cursor-zoom-in overflow-hidden rounded-xl border border-rule bg-[#fffdf9] ${
-        plain ? "relative min-h-0 flex-1" : "absolute inset-0"
-      }`}
-      style={plain ? undefined : { backfaceVisibility: "hidden", transform: back ? "rotateY(180deg)" : "none" }}
-    >
+  const className = `cursor-zoom-in overflow-hidden rounded-xl border border-rule bg-[#fffdf9] ${
+    plain ? "relative min-h-0 flex-1" : "absolute inset-0"
+  }`;
+  const style = plain
+    ? undefined
+    : {
+        transform: shown ? "scaleX(1)" : "scaleX(0)",
+        // the old side closes first, then the new side opens
+        transition: `transform 0.3s ease-${shown ? "out" : "in"} ${shown ? "0.3s" : "0s"}`,
+        pointerEvents: shown ? ("auto" as const) : ("none" as const),
+      };
+  const inner = (
+    <>
       <Image
         src={face.src}
         alt={face.alt}
         fill
         unoptimized
-        className={cover ? "object-cover object-top" : "object-contain p-3"}
+        className={face.fit === "cover" ? "object-cover object-top" : "object-contain p-3"}
       />
       {!plain && (
         <span className="absolute top-2 left-2 rounded bg-white/90 px-2 py-[2px] font-mono text-[11px] font-bold text-green shadow">
           {face.label}
         </span>
       )}
+    </>
+  );
+
+  if (face.href) {
+    return (
+      <a
+        href={face.href}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`Open ${face.label}`}
+        tabIndex={shown ? 0 : -1}
+        className={className}
+        style={style}
+      >
+        {inner}
+      </a>
+    );
+  }
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={`Open the ${face.label} full screen`}
+      tabIndex={shown ? 0 : -1}
+      className={className}
+      style={style}
+    >
+      {inner}
     </button>
   );
 }
