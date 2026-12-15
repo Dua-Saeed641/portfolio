@@ -79,6 +79,7 @@ export type Project = {
   stack: string[];
   repo?: string; // path after github.com/; leave out while the repo is not public
   live?: string;
+  shot?: { src: string; w: number; h: number };
   report?: string;
   logo?: string;
   mark?: string; // lettering shown when there is no logo file
@@ -97,6 +98,7 @@ export const PROJECTS: Project[] = [
       { value: "1.28M", label: "Data points", note: "Cleaned and held in the production database" },
     ],
     live: "https://lunaratlas.in",
+    shot: { src: "/projects/lunaratlas-live.jpg", w: 1280, h: 809 },
     stack: ["python", "postgresql", "fastapi"],
     repo: "Dua-Saeed641/LunarAtlas",
     logo: "/projects/lunaratlas-logo.png",
@@ -148,6 +150,8 @@ export const PROJECTS: Project[] = [
     ],
     stack: ["flask", "sqlalchemy", "chart.js"],
     repo: "Dua-Saeed641/trekking-management-application",
+    live: "https://trekking-management-application-drab.vercel.app",
+    shot: { src: "/projects/trek-live.jpg", w: 1280, h: 809 },
     logo: "/projects/trek-logo.png",
     diagram: { label: "ERD", src: "/projects/trek-erd.svg", w: 760, h: 600 },
   },
@@ -176,7 +180,9 @@ export const PROJECTS: Project[] = [
       { value: "13 ms", label: "Judgment", note: "To read intent and urgency in each message" },
     ],
     stack: ["python", "fastapi", "langgraph"],
-    repo: "Dua-Saeed641/Resolvyn",
+    repo: "LovekeshAnand/Resolvyn",
+    live: "https://resolvyn-roan.vercel.app",
+    shot: { src: "/projects/resolvyn-live.jpg", w: 1280, h: 809 },
     logo: "/projects/resolvyn-logo.png",
     diagram: { label: "system design", src: "/projects/resolvyn-design.svg", w: 760, h: 530 },
   },
@@ -198,7 +204,7 @@ export const ACHIEVEMENTS = [
   {
     date: "Sep 2026",
     title: "Ctrl+Alt+Hack: 3rd position",
-    link: { label: "GitHub", href: "https://github.com/Dua-Saeed641/Resolvyn" },
+    link: { label: "GitHub", href: "https://github.com/LovekeshAnand/Resolvyn" },
     img: { src: "/img/ctrl-alt-hack.jpg", w: 130, h: 101, bordered: false },
   },
 ] as const;
@@ -255,7 +261,7 @@ export const RESUME = {
   ],
   achievements: [
     { title: "Matrix 3.0 Hackathon: 2nd position", sub: "Apr 2026 · Secured 2nd place in a 36-hour hackathon for building a legal-tech platform.", github: "https://github.com/Dua-Saeed641/NyayaAI" },
-    { title: "Ctrl+Alt+Hack: 3rd position", sub: "Sep 2026 · Secured 3rd place at Ctrl+Alt+Hack 2026.", github: "https://github.com/Dua-Saeed641/Resolvyn" },
+    { title: "Ctrl+Alt+Hack: 3rd position", sub: "Sep 2026 · Secured 3rd place at Ctrl+Alt+Hack 2026.", github: "https://github.com/LovekeshAnand/Resolvyn" },
   ],
 } as const;
 

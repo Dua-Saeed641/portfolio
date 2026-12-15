@@ -1,3 +1,4 @@
+import { LinkLabel } from "@/components/GithubLabel";
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { PageHead, PageShell } from "@/components/PageShell";
@@ -32,7 +33,7 @@ export default function ProjectsPage() {
                 rel="noreferrer"
                 className="font-mono text-[12px] font-bold text-green hover:underline"
               >
-                GitHub
+                <LinkLabel>GitHub</LinkLabel>
               </a>}
             </article>
           ))}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
+import { LinkLabel } from "@/components/GithubLabel";
 import { PageHead, PageShell } from "@/components/PageShell";
 import { LINKS, RESUME } from "@/lib/data";
 
@@ -21,7 +22,7 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 function GitHub({ href }: { href: string }) {
   return (
     <a href={href} target="_blank" rel="noreferrer" className="font-mono text-[12px] font-bold text-green hover:underline">
-      GitHub
+      <LinkLabel>GitHub</LinkLabel>
     </a>
   );
 }

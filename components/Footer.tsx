@@ -1,3 +1,4 @@
+import { LinkLabel } from "@/components/GithubLabel";
 import { EMAIL, LINKS } from "@/lib/data";
 
 export function Footer() {
@@ -13,7 +14,7 @@ export function Footer() {
         </a>
         <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[13px] text-[#c7c7c7]">
           <a href={LINKS.github} target="_blank" rel="noreferrer" className="hover:text-white">
-            GitHub
+            <LinkLabel>GitHub</LinkLabel>
           </a>
           <a href={LINKS.linkedin} target="_blank" rel="noreferrer" className="hover:text-white">
             LinkedIn

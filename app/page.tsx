@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { AsciiPortrait } from "@/components/AsciiPortrait";
 import { Buddy } from "@/components/Buddy";
+import { LinkLabel } from "@/components/GithubLabel";
 import { Footer } from "@/components/Footer";
 import { HeroIntro } from "@/components/HeroIntro";
 import { ProjectShowcase } from "@/components/ProjectShowcase";
@@ -67,7 +68,7 @@ export default function Home() {
                     rel="noreferrer"
                     className="font-mono text-[13px] whitespace-nowrap text-green hover:underline"
                   >
-                    {a.link.label}
+                    <LinkLabel>{a.link.label}</LinkLabel>
                   </a>
                   <a
                     href={a.link.href}
